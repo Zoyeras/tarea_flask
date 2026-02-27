@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Cursos</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Registro de Estudiantes por Curso</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>CURSO</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Foto</th>
+            <th>Soporte</th>
+            <th>Anotaciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for est in estudiantes %}
+          <tr>
+            <td>{{ est.curso }}</td>
+            <td>{{ est.nombre }}</td>
+            <td>{{ est.apellido }}</td>
+            <td class="center">{{ est.foto }}</td>
+            <td>{{ est.soporte }}</td>
+            <td class="center">{{ est.anotaciones }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>
